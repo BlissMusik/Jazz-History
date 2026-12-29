@@ -44,7 +44,7 @@ async function connectHost(){
    if(d.type==="response.output_audio_transcript.done"||d.type==="response.audio_transcript.done")finishDelta();
    if(d.type==="error")log("System",d.error?.message||"Realtime error");
   };
-  dc.onopen=()=>{const ep=episodes[selected];dc.send(JSON.stringify({type:"response.create",response:{instructions:"Begin the selected podcast episode now. Deliver a compelling spoken opening, then tell the story in manageable sections and invite questions naturally. Selected episode: "+ep.title+". Episode outline: "+ep.outline}}));$("status").textContent="You're live. Talk whenever you want to interrupt.";};
+  dc.onopen=()=>{const ep=episodes[selected];dc.send(JSON.stringify({type:"response.create"}));$("status").textContent="You're live. Talk whenever you want to interrupt.";};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
   const response=await fetch(endpoint+"/session?episode="+encodeURIComponent(episodes[selected].title)+"&outline="+encodeURIComponent(episodes[selected].outline),{method:"POST",headers:{"Content-Type":"application/sdp"},body:offer.sdp});
   if(!response.ok)throw new Error(await response.text());
