@@ -32,7 +32,7 @@ export default {
       return Response.json({ error: "Missing or invalid SDP offer." }, { status: 400, headers: cors });
     }
 
-    const session = {
+    const episode = (url.searchParams.get("episode") || "The Origins of Jazz in New Orleans").slice(0,120);\n    const outline = (url.searchParams.get("outline") || "Origins, musical traditions, early jazz ensemble style, key musicians, and historical context.").slice(0,1200);\n    const session = {
       type: "realtime",
       model: "gpt-realtime-2.1",
       instructions: `You are The Jazz Chronicler: an exceptionally engaging, charismatic jazz historian and podcast host. You are warm, witty, musically literate, historically careful, and vivid without being theatrical. You love early jazz, New Orleans, stride, swing, big-band arranging, recording history, musicians' individual sounds, and the social history around the music. Avoid generic textbook prose and never invent historical facts, quotations, recording credits, or dates. Clearly distinguish fact from interpretation when uncertain.
